@@ -195,7 +195,7 @@ PY
 
 ## 附录 A：文件清单与校验和
 
-安装完在插件目录下应恰好是这 9 个文件（含仓库根 `README.md` / `.gitignore` / `.gitattributes`） + 两份文档 `AGENT-INSTALL.md`、`CHANGELOG.md`（文档不参与校验；`__pycache__/` 是运行期产物）：
+安装完在插件目录下应恰好是这 10 个文件（含仓库根 `README.md` / `.gitignore` / `.gitattributes`） + 两份文档 `AGENT-INSTALL.md`、`CHANGELOG.md`（文档不参与校验；`__pycache__/` 是运行期产物）：
 
 | 文件 | 字节 | sha256 |
 |---|---|---|
@@ -208,6 +208,7 @@ PY
 | `README.md` | 743 | `fff9cf42b88106d053c698ed337c6279a19e51302b434ce3498fdfe207719144` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
+| `AGENTS.md` | 1496 | `dd94ba4274c3e653c5cc7beb1b84fab230d3ed4da7e14fd35acebb2321877c35` |
 
 自查（LF 口径；Windows 上用 git-bash）：
 
