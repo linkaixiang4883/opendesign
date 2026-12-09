@@ -1,5 +1,5 @@
 name: opendesign
-version: 0.3.2
+version: 0.3.3
 description: "OpenDesign Cloud（open-design.ai）套餐制模型网关 —— 单 provider：amr-link.open-design.ai/v1，OPENDESIGN_API_KEY（sk-amr 运行时 key）。chat completions 主路径；上下文/输出/图片模态取自 /v1/models 的 metadata（离线用内置快照兜底）；生图模型自动过滤。"
 author: user
 kind: model-provider

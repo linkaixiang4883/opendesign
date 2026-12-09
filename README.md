@@ -20,4 +20,4 @@ hermes plugins install linkaixiang4883/opendesign --enable
 
 ## 版本
 
-当前 `0.3.2`。状态数据写在 `$HERMES_HOME/plugin-data/opendesign/`，不写插件目录。
+当前 `0.3.3`。状态数据写在 `$HERMES_HOME/plugin-data/opendesign/`，不写插件目录。

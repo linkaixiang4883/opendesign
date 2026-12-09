@@ -5,7 +5,7 @@
 
 | 项 | 值 |
 |---|---|
-| 包版本 | `0.3.2`（与本仓库 `opendesign/` 当前文件逐字节一致，sha256 见附录 A） |
+| 包版本 | `0.3.3`（与本仓库 `opendesign/` 当前文件逐字节一致，sha256 见附录 A） |
 | 安装源 | 本文件所在目录 = 插件树本身，同时是**独立 Git 仓库的根**（`hermes plugins install` 可直接装，见 §3.1） |
 | 安装目标 | `<HERMES_HOME>/plugins/opendesign/`（目录名 = 插件名）。⚠️ 2026-11 之前装过的可能在旧布局 `plugins/model-providers/opendesign/`，按 §2.1 第 5 条清掉旧的 |
 | 插件身份 | `name: opendesign`、`kind: model-provider`、`requires_hermes: ">=0.23.1"` |
@@ -91,7 +91,7 @@ hermes plugins install linkaixiang4883/opendesign --enable
 
 ```bash
 mkdir -p "$HH/plugins/opendesign"
-cp -a <本目录>/. "$HH/plugins/opendesign/"
+tar -C "<本目录>" --exclude=.git --exclude=data --exclude=__pycache__ -cf - . | tar -C "$HH/plugins/opendesign" -xf -
 ```
 
 ⚠️ 整仓 clone 的老副本可能仍在 `model-providers/opendesign/`；按 §2.1 第 5 条只保留一份（`$HH/plugins/opendesign/`）。
@@ -200,15 +200,15 @@ PY
 | 文件 | 字节 | sha256 |
 |---|---|---|
 | `__init__.py` | 21933 | `74ec081cd9376340349b68d301e96002b1a665befbb641fc4c41c6ab31b4e840` |
-| `plugin.yaml` | 803 | `2a757d1e96c8eb1d2aec8261cabc711424420fa4560df542019ddce4e1b9b765` |
+| `plugin.yaml` | 803 | `e6f4a3533a2fffb2c8321f6bbd0cf1e67b7277f0c8f59251cc1b8b7bb9f6665c` |
 | `tests/test_profile.py` | 16900 | `02a32c7e7c98fbf1f61e105e66c8585f40e29d422ee7518a97beb18502d82edb` |
 | `tests/test_metadata.py` | 4282 | `67f376cc033e5d2b5089efcf8849c1d2985c81f544298ed26e8b66c1b44f3b44` |
 | `tests/probe_live.py` | 10233 | `56192bc96df757f6c9992c01d2cb82a323902a57da4addf54f171a3cb3c45cd9` |
 | `tests/fixtures/models.json` | 6210 | `2d3468704ced009632ad910aef730dbadfbe57088dceba1227245d17d619f64c` |
-| `README.md` | 743 | `fff9cf42b88106d053c698ed337c6279a19e51302b434ce3498fdfe207719144` |
+| `README.md` | 743 | `26b88c2791da0647ffa39238514714a34cb4112d21c3433d73221ee585142a7d` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
-| `AGENTS.md` | 1496 | `dd94ba4274c3e653c5cc7beb1b84fab230d3ed4da7e14fd35acebb2321877c35` |
+| `AGENTS.md` | 1789 | `bcc1ebbc765f7fc145e67cf1251f82f8c4761f2a08d52871f91660936ae0505c` |
 
 自查（LF 口径；Windows 上用 git-bash）：
 

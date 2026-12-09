@@ -4,7 +4,7 @@
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；**版本真源是 `plugin.yaml` 的 `version`**，本文件与它同步。
 小节标题保持英文（Added / Changed / Fixed / Removed / Security），条目用中文。
 
-## [Unreleased]
+## [0.3.3] - 2026-12-09
 
 ### Changed
 - 说明书：上下文口径的理由按现状改写（`hostnames` 已登记 amr-link，不再走 custom-endpoint 的 256k probe-down）。
