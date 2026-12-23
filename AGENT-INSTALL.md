@@ -208,7 +208,7 @@ PY
 | `README.md` | 737 | `2e2837bf51ee9f53831aa1b851ef9a26a0ebd0fbbbed1ce248021864b0db6a55` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
-| `AGENTS.md` | 3233 | `cbca24419e6f9e73a9bb045c1ee8a061f52e6c545415d4c05a15385339641fec` |
+| `AGENTS.md` | 4333 | `c1ea3cacde5e6c1bf2f2666e6ba4585c1705d7fe93dd1dfcdfcb94cfcee0dc51` |
 
 自查（LF 口径；Windows 上用 git-bash）：
 
