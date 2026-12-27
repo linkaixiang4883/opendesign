@@ -206,7 +206,7 @@ PY
 | `tests/probe_live.py` | 10233 | `56192bc96df757f6c9992c01d2cb82a323902a57da4addf54f171a3cb3c45cd9` |
 | `tests/fixtures/models.json` | 6210 | `2d3468704ced009632ad910aef730dbadfbe57088dceba1227245d17d619f64c` |
 | `README.md` | 737 | `2e2837bf51ee9f53831aa1b851ef9a26a0ebd0fbbbed1ce248021864b0db6a55` |
-| `LICENSE` | 1068 | `96f3a1b1f03cc6d726478981328046fba99ede4d31a27fac0db9c66bb8b2323d` |
+| `LICENSE` | 1072 | `fabba658a257662ac24e4dcd12ef5aa7fe947b81595098efd6f88242dc730de9` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
 | `AGENTS.md` | 4333 | `c1ea3cacde5e6c1bf2f2666e6ba4585c1705d7fe93dd1dfcdfcb94cfcee0dc51` |
