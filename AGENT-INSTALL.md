@@ -195,17 +195,18 @@ PY
 
 ## 附录 A：文件清单与校验和
 
-安装完在插件目录下应恰好是这 10 个文件（含仓库根 `README.md` / `.gitignore` / `.gitattributes`） + 两份文档 `AGENT-INSTALL.md`、`CHANGELOG.md`（文档不参与校验；`__pycache__/` 是运行期产物）：
+安装完在插件目录下应恰好是这 11 个文件（含仓库根 `README.md` / `LICENSE` / `.gitignore` / `.gitattributes`） + 两份文档 `AGENT-INSTALL.md`、`CHANGELOG.md`（文档不参与校验；`__pycache__/` 是运行期产物）：
 
 | 文件 | 字节 | sha256 |
 |---|---|---|
 | `__init__.py` | 21933 | `74ec081cd9376340349b68d301e96002b1a665befbb641fc4c41c6ab31b4e840` |
-| `plugin.yaml` | 803 | `45216d8f6f9b3812446c3cf7b873a400914519bdd0fb67fafb18769bb13955e2` |
+| `plugin.yaml` | 816 | `bc6ec089b9388aa19e4f9a18b8579a7c6df1ddf3faf8753c8846da1464744866` |
 | `tests/test_profile.py` | 16900 | `02a32c7e7c98fbf1f61e105e66c8585f40e29d422ee7518a97beb18502d82edb` |
 | `tests/test_metadata.py` | 4282 | `67f376cc033e5d2b5089efcf8849c1d2985c81f544298ed26e8b66c1b44f3b44` |
 | `tests/probe_live.py` | 10233 | `56192bc96df757f6c9992c01d2cb82a323902a57da4addf54f171a3cb3c45cd9` |
 | `tests/fixtures/models.json` | 6210 | `2d3468704ced009632ad910aef730dbadfbe57088dceba1227245d17d619f64c` |
 | `README.md` | 737 | `2e2837bf51ee9f53831aa1b851ef9a26a0ebd0fbbbed1ce248021864b0db6a55` |
+| `LICENSE` | 1068 | `96f3a1b1f03cc6d726478981328046fba99ede4d31a27fac0db9c66bb8b2323d` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
 | `AGENTS.md` | 4333 | `c1ea3cacde5e6c1bf2f2666e6ba4585c1705d7fe93dd1dfcdfcb94cfcee0dc51` |
