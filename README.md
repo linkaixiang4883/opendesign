@@ -20,4 +20,4 @@ hermes plugins install linkaixiang4883/opendesign --enable
 
 ## 版本
 
-当前 `0.3.5`。无插件状态文件（目录缓存只在内存）；不写插件目录。
+当前 `0.3.6`。无插件状态文件（目录缓存只在内存）；不写插件目录。

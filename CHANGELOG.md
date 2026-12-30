@@ -1,3 +1,9 @@
+## [0.3.6] - 2026-12-30
+
+### Changed
+
+- 代码注释修正：`_REFRESHED_IDS` 的「不含静态 14 条」改为 16（与静态表一致；无行为变化）。
+
 # Changelog — opendesign
 
 本文件记录该插件的所有重要变更。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，

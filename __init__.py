@@ -146,7 +146,7 @@ _CATALOG_CACHE: Dict[Tuple[str, str], Tuple[float, Dict[str, Dict[str, Any]]]] =
 # 目录。单网点（默认）无影响；多网点共用进程时以「最近一次抓取」为准，属已知限制（README 已记）。
 _PREFERRED_CATALOG: Dict[str, Dict[str, Any]] = {}
 
-# 由目录补进 model_capabilities 的模型 id（不含静态 14 条）。后续抓取允许**更新**这些条目，
+# 由目录补进 model_capabilities 的模型 id（不含静态 16 条）。后续抓取允许**更新**这些条目，
 # 静态表仍然只增不改 —— 网关补全 architecture 或修正 context_limit 时要能生效。
 _REFRESHED_IDS: set[str] = set()
 

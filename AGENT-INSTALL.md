@@ -5,7 +5,7 @@
 
 | 项 | 值 |
 |---|---|
-| 包版本 | `0.3.5`（与本仓库 `opendesign/` 当前文件逐字节一致，sha256 见附录 A） |
+| 包版本 | `0.3.6`（与本仓库 `opendesign/` 当前文件逐字节一致，sha256 见附录 A） |
 | 安装源 | 本文件所在目录 = 插件树本身，同时是**独立 Git 仓库的根**（`hermes plugins install` 可直接装，见 §3.1） |
 | 安装目标 | `<HERMES_HOME>/plugins/opendesign/`（目录名 = 插件名）。⚠️ 2026-11 之前装过的可能在旧布局 `plugins/model-providers/opendesign/`，按 §2.1 第 5 条清掉旧的 |
 | 插件身份 | `name: opendesign`、`kind: model-provider`、`requires_hermes: ">=0.23.1"` |
@@ -199,13 +199,13 @@ PY
 
 | 文件 | 字节 | sha256 |
 |---|---|---|
-| `__init__.py` | 23122 | `5405f5c4a5a5e93806e608f8e7685b2d73d6568f5b548c530f1d860370058445` |
-| `plugin.yaml` | 816 | `cdd90d771a48ad49360b1d58b364b71dfa2717b7f1768b0be77e73a3d1a4c6b2` |
+| `__init__.py` | 23122 | `f0c64c8091a4e85e443d982dfb4fffd6e007da76981b78cc5f7401bb83fba2af` |
+| `plugin.yaml` | 816 | `5ce1439274a83f865936048d69f5ef4692538bee894a8995fbc392d1291cfaa1` |
 | `tests/test_profile.py` | 18083 | `1667ca8aab3acfee38ff1630969feb8b89dec765aaf40f8ec9ea254328a5c75e` |
 | `tests/test_metadata.py` | 5323 | `4c5f579c47580b66e13a75a52bf8e2aff47e45b9138b16e8a5761cd432fb611e` |
 | `tests/probe_live.py` | 10233 | `56192bc96df757f6c9992c01d2cb82a323902a57da4addf54f171a3cb3c45cd9` |
 | `tests/fixtures/models.json` | 7542 | `8b98d7dea7efc36c02a52f446b9bd6dac2425b6f5e4b942fa9cc795fc962f2de` |
-| `README.md` | 737 | `7d26a07ebcaa1cab29193ef2c8746850fc0a9a83163bde606c409c3a64d0d462` |
+| `README.md` | 737 | `6ba44dcdd9f440704108cc1d7e90a526c8bd221f42b9ffdb20347436035762ee` |
 | `LICENSE` | 1072 | `fabba658a257662ac24e4dcd12ef5aa7fe947b81595098efd6f88242dc730de9` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
