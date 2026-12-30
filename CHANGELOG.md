@@ -4,11 +4,15 @@
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；**版本真源是 `plugin.yaml` 的 `version`**，本文件与它同步。
 小节标题保持英文（Added / Changed / Fixed / Removed / Security），条目用中文。
 
-## [Unreleased]
+## [0.3.5] - 2026-12-30
 
 ### Added
 
 - 添加 MIT 许可证：仓库根 `LICENSE`，`plugin.yaml` 增加 `license: MIT`。
+
+### Fixed
+
+- `deepseek-v4.1-flash-eco` / `deepseek-v4.1-flash-eco-1214` / `deepseek-v4.1-flash-1214` 的视觉（看图）支持：网关 `/v1/models` 把 eco 族 `architecture.input_modalities` 错标成 `["text"]`（2026-12-30 实测带图直发 → 200 且答对颜色），插件此前按目录写 `supports_vision=False`（`-1214` 两个 id 在抓目录前连静态表都没有 → lookup 为 None），导致 Hermes 把用户附图降级成文字。现在静态表加入 `deepseek-v4.1-flash-1214` / `deepseek-v4.1-flash-eco-1214` 且三个 id 的 `vision=True`；新增 `VISION_TRUE_PREFIXES=("deepseek-v4.1-flash-eco",)`，`_refresh_capabilities` 对匹配前缀的模型（含未来 eco-* 变体）强制 `supports_vision=True`；目录原始值仍保留（测试锁住“目录错、能力表对”）。`tests/fixtures/models.json` 增补两条 -1214 条目（总 16 条）；单测 16→17 / 6→7 例。
 
 ## [0.3.4] - 2026-12-13
 

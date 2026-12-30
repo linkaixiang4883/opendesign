@@ -5,7 +5,7 @@
 
 | 项 | 值 |
 |---|---|
-| 包版本 | `0.3.4`（与本仓库 `opendesign/` 当前文件逐字节一致，sha256 见附录 A） |
+| 包版本 | `0.3.5`（与本仓库 `opendesign/` 当前文件逐字节一致，sha256 见附录 A） |
 | 安装源 | 本文件所在目录 = 插件树本身，同时是**独立 Git 仓库的根**（`hermes plugins install` 可直接装，见 §3.1） |
 | 安装目标 | `<HERMES_HOME>/plugins/opendesign/`（目录名 = 插件名）。⚠️ 2026-11 之前装过的可能在旧布局 `plugins/model-providers/opendesign/`，按 §2.1 第 5 条清掉旧的 |
 | 插件身份 | `name: opendesign`、`kind: model-provider`、`requires_hermes: ">=0.23.1"` |
@@ -125,9 +125,9 @@ tar -C "<本目录>" --exclude=.git --exclude=data --exclude=__pycache__ -cf - .
 | 1 | 静态校验 | `hermes plugins validate "$HH/plugins/opendesign"` | `Validation passed.`，且**没有** `⚠ private core imports` |
 | 2 | 注册 | `hermes plugins doctor opendesign` | `provider(s): opendesign`（按名解析到 `$HH/plugins/opendesign`；在仓库根执行会命中 cwd 的源码目录，两者都算通过） |
 | 3 | 选择器 | `hermes model` | 出现 `OpenDesign Cloud（open-design.ai）套餐制模型网关…` 这一行 |
-| 4 | 离线单测（行为） | `<venv python> "$HH/plugins/opendesign/tests/test_profile.py"` | `OK: 16 cases, FAILED: none`，退出码 0 |
-| 5 | 离线单测（元数据） | `<venv python> "$HH/plugins/opendesign/tests/test_metadata.py"` | `OK: 6 cases, FAILED: none`（静态兜底表与真 `/models` 快照逐项一致） |
-| 6 | 目录元数据 | `<venv python> "$HH/plugins/opendesign/tests/probe_live.py" --case models` | `status=200 count=14`，`fields=[... metadata ...]` |
+| 4 | 离线单测（行为） | `<venv python> "$HH/plugins/opendesign/tests/test_profile.py"` | `OK: 17 cases, FAILED: none`，退出码 0 |
+| 5 | 离线单测（元数据） | `<venv python> "$HH/plugins/opendesign/tests/test_metadata.py"` | `OK: 7 cases, FAILED: none`（静态兜底表与真 `/models` 快照逐项一致；eco 族 vision 例外已由 `eco_vision_override` 覆盖） |
+| 6 | 目录元数据 | `<venv python> "$HH/plugins/opendesign/tests/probe_live.py" --case models` | `status=200`（`count` 以实时 `/models` 为准，2026-12-30 实测 ≥16），`fields=[... metadata ...]` |
 | 7 | 真跑一轮（仅限 DS） | `hermes -z "只回复：连接成功" --provider opendesign -m deepseek-v4.1-flash` | 输出 `连接成功`、无 401 |
 
 `<venv python>` = `<HERMES_HOME>/hermes-agent/venv/Scripts/python.exe`（Windows）或
@@ -199,17 +199,17 @@ PY
 
 | 文件 | 字节 | sha256 |
 |---|---|---|
-| `__init__.py` | 21933 | `74ec081cd9376340349b68d301e96002b1a665befbb641fc4c41c6ab31b4e840` |
-| `plugin.yaml` | 816 | `bc6ec089b9388aa19e4f9a18b8579a7c6df1ddf3faf8753c8846da1464744866` |
-| `tests/test_profile.py` | 16900 | `02a32c7e7c98fbf1f61e105e66c8585f40e29d422ee7518a97beb18502d82edb` |
-| `tests/test_metadata.py` | 4282 | `67f376cc033e5d2b5089efcf8849c1d2985c81f544298ed26e8b66c1b44f3b44` |
+| `__init__.py` | 23122 | `5405f5c4a5a5e93806e608f8e7685b2d73d6568f5b548c530f1d860370058445` |
+| `plugin.yaml` | 816 | `cdd90d771a48ad49360b1d58b364b71dfa2717b7f1768b0be77e73a3d1a4c6b2` |
+| `tests/test_profile.py` | 18083 | `1667ca8aab3acfee38ff1630969feb8b89dec765aaf40f8ec9ea254328a5c75e` |
+| `tests/test_metadata.py` | 5323 | `4c5f579c47580b66e13a75a52bf8e2aff47e45b9138b16e8a5761cd432fb611e` |
 | `tests/probe_live.py` | 10233 | `56192bc96df757f6c9992c01d2cb82a323902a57da4addf54f171a3cb3c45cd9` |
-| `tests/fixtures/models.json` | 6210 | `2d3468704ced009632ad910aef730dbadfbe57088dceba1227245d17d619f64c` |
-| `README.md` | 737 | `2e2837bf51ee9f53831aa1b851ef9a26a0ebd0fbbbed1ce248021864b0db6a55` |
+| `tests/fixtures/models.json` | 7542 | `8b98d7dea7efc36c02a52f446b9bd6dac2425b6f5e4b942fa9cc795fc962f2de` |
+| `README.md` | 737 | `7d26a07ebcaa1cab29193ef2c8746850fc0a9a83163bde606c409c3a64d0d462` |
 | `LICENSE` | 1072 | `fabba658a257662ac24e4dcd12ef5aa7fe947b81595098efd6f88242dc730de9` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
-| `AGENTS.md` | 4333 | `c1ea3cacde5e6c1bf2f2666e6ba4585c1705d7fe93dd1dfcdfcb94cfcee0dc51` |
+| `AGENTS.md` | 4829 | `f46dc816f72028aa2388b14a126dcdfd26f270bdb2dbad925cc361ddc7197470` |
 
 自查（LF 口径；Windows 上用 git-bash）：
 

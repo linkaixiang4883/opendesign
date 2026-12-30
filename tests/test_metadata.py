@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Metadata tests: the static fallback table must equal the real /v1/models snapshot.
 
-Run: <venv python> tests/test_metadata.py   (offline; fixture = 2026-11-15 real capture)
+Run: <venv python> tests/test_metadata.py   (offline; fixture = 2026-11-15 real capture + 2026-12-30 add -1214 ids)
 """
 
 from __future__ import annotations
@@ -55,14 +55,14 @@ def case(fn):
 
 @case
 def fixture_shape():
-    assert len(PAYLOAD["data"]) == 14
+    assert len(PAYLOAD["data"]) == 16
     first = PAYLOAD["data"][0]
     assert {"id", "architecture", "metadata"} <= set(first)
 
 
 @case
 def parse_catalog_keys():
-    assert len(CATALOG) == 14
+    assert len(CATALOG) == 16
     assert set(CATALOG["deepseek-v4.1-flash"]) == {"context", "output", "vision", "enabled", "default"}
     assert CATALOG["deepseek-v4.1-flash"] == {
         "context": 1_048_000,
@@ -81,8 +81,23 @@ def static_table_equals_fixture():
         window, output, vision, _family, _name = MOD.MODELS[model_id]
         assert window == entry["context"], (model_id, window, entry["context"])
         assert output == entry["output"], (model_id, output, entry["output"])
-        assert vision == entry["vision"], (model_id, vision, entry["vision"])
+        expected_vision = MOD._vision_supported(model_id, entry["vision"])
+        assert vision == expected_vision, (model_id, vision, expected_vision)
     assert set(MOD.MODELS) == set(CATALOG), set(MOD.MODELS) ^ set(CATALOG)
+
+
+@case
+def eco_vision_override():
+    """网关把 eco 族标成 text-only，实测能识图（2026-12-30）：能力表必须 True，目录原值仍是 False。"""
+    for model_id in ("deepseek-v4.1-flash-eco", "deepseek-v4.1-flash-eco-1214"):
+        assert CATALOG[model_id]["vision"] is False, model_id  # 网关元数据的错值，保留作证据
+        assert MOD.MODELS[model_id][2] is True, model_id
+        assert MOD._vision_supported(model_id, False) is True, model_id
+    assert MOD.MODELS["deepseek-v4.1-flash-1214"][2] is True
+    assert MOD.MODELS["deepseek-v4.1-flash-1214"][1] == 32_000
+    assert MOD.MODELS["deepseek-v4.1-flash-eco-1214"][1] == 128_000
+    assert MOD._vision_supported("deepseek-v4-pro", False) is False
+    assert MOD._vision_supported("deepseek-v4-flash-vision-exp", False) is False
 
 
 @case
@@ -95,10 +110,12 @@ def reported_context_rule():
 
 @case
 def vision_flags_are_metadata_driven():
-    text_only = {"deepseek-v4-pro", "hy4-preview", "deepseek-v4-flash", "deepseek-v4.1-flash-eco"}
+    text_only = {"deepseek-v4-pro", "hy4-preview", "deepseek-v4-flash",
+                 "deepseek-v4.1-flash-eco", "deepseek-v4.1-flash-eco-1214"}
     for model_id in text_only:
         assert CATALOG[model_id]["vision"] is False, model_id
     assert CATALOG["deepseek-v4.1-flash"]["vision"] is True
+    assert CATALOG["deepseek-v4.1-flash-1214"]["vision"] is True
     assert CATALOG["deepseek-v4-flash-vision-exp"]["vision"] is True
 
 

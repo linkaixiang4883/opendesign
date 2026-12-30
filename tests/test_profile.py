@@ -85,7 +85,7 @@ def fallback_and_aux():
 @case
 def capabilities_table():
     caps = PROFILE.model_capabilities
-    assert len(caps) == 14, len(caps)
+    assert len(caps) == 16, len(caps)
     assert set(MOD.MODELS) == set(caps)
     for model_id, entry in caps.items():
         ctx = entry["context_window"]
@@ -98,8 +98,12 @@ def capabilities_table():
     assert caps["gpt-6-luna"]["context_window"] == 1_050_000
     assert caps["deepseek-v4-pro"]["supports_vision"] is False
     assert caps["hy4-preview"]["supports_vision"] is False
-    assert caps["deepseek-v4.1-flash-eco"]["supports_vision"] is False
     assert caps["deepseek-v4-flash"]["supports_vision"] is False
+    # eco 族目录标纯文本但实测能识图（2026-12-30）：静态表与能力表必须 True
+    assert caps["deepseek-v4.1-flash-eco"]["supports_vision"] is True
+    assert caps["deepseek-v4.1-flash-eco-1214"]["supports_vision"] is True
+    assert caps["deepseek-v4.1-flash-1214"]["supports_vision"] is True
+    assert caps["deepseek-v4.1-flash-1214"]["context_window"] == 1_048_000
     for fallback_id in PROFILE.fallback_models:
         assert fallback_id in caps
 
@@ -129,6 +133,8 @@ def effort_vocabularies():
     assert glm == ("low", "high", "max") and glm_x == ("low", "high", "max")
     assert mini is not None and "none" not in mini
     assert eco is not None and "ultra" not in eco
+    assert PROFILE.supported_reasoning_efforts("deepseek-v4.1-flash-1214") == full
+    assert PROFILE.supported_reasoning_efforts("deepseek-v4.1-flash-eco-1214") == eco
     # 0.3.x：未登记的模型给 ()（= 一个字段都不发）；None 是「未声明、传输层保留默认词表」，不对
     assert unknown == ()
     setup = PROFILE.setup_reasoning_efforts
@@ -257,6 +263,20 @@ def catalog_refresh_adds_unknown_model():
         PROFILE.model_capabilities.pop("new-model-y", None)
         MOD._REFRESHED_IDS.discard("new-model-x")
         MOD._REFRESHED_IDS.discard("new-model-y")
+
+
+@case
+def catalog_refresh_applies_eco_vision_override():
+    """未知的 eco 变体（如 eco-1500）被抓到目录时：目录标 text，能力表仍必须 True。"""
+    try:
+        MOD._refresh_capabilities(MOD.parse_catalog(
+            {"data": [{"id": "deepseek-v4.1-flash-eco-1500", "metadata": {"context_limit": 600000},
+                       "architecture": {"input_modalities": ["text"]}}]}))
+        caps = PROFILE.model_capabilities["deepseek-v4.1-flash-eco-1500"]
+        assert caps["supports_vision"] is True, caps
+    finally:
+        PROFILE.model_capabilities.pop("deepseek-v4.1-flash-eco-1500", None)
+        MOD._REFRESHED_IDS.discard("deepseek-v4.1-flash-eco-1500")
 
 
 @case

@@ -19,7 +19,8 @@ hermes plugins validate .
 
 - 只接 chat completions；不发 `max_tokens`；上下文走 `get_model_context_length()`（step 0d）。
 - 未登记模型不发 `reasoning_effort`；429/额度交回 Hermes 内置分类。
-- 零私有 core import；`tests/fixtures/models.json` 是 `/models` 快照，静态表必须与它一致。
+- 零私有 core import；`tests/fixtures/models.json` 是 `/models` 快照，静态表必须与它逐项一致（**例外**：eco 族的 `supports_vision` 是人工校准 —— 目录标 `["text"]` 但实测能识图，`VISION_TRUE_PREFIXES` 强制 True；`deepseek-v4.1-flash-1214` / `deepseek-v4.1-flash-eco-1214` 已入静态表）。
+- 视觉能力：`_vision_supported()` 是唯一口径 —— 匹配 `VISION_TRUE_PREFIXES`（`deepseek-v4.1-flash-eco*`）→ True，其余按目录 `input_modalities`；`deepseek-v4.1-flash-eco` / `-eco-1214` / `-flash-1214` 都是 True（2026-12-30 实测）。
 
 ## 文档与技能
 

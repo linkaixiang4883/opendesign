@@ -22,7 +22,10 @@
   ``/models`` 的 ``output_budget`` 仍解析出来，只作观察/对账，不进请求（实测它不是模型输出上限：
   deepseek-v4.1-flash 发 128k~1,048,576 都 200；OD 客户端自己用 LiteLLM 表 + 覆写，也不读该字段）；
 - ``architecture.input_modalities`` 决定每模型 ``supports_vision``（``deepseek-v4-pro`` /
-  ``hy4-preview`` / ``deepseek-v4-flash`` / ``deepseek-v4.1-flash-eco`` 的目录声明都是纯文本）。
+  ``hy4-preview`` / ``deepseek-v4-flash`` 的目录声明是纯文本）；**但 eco 族是例外**：目录把
+  ``deepseek-v4.1-flash-eco`` / ``deepseek-v4.1-flash-eco-1214`` 标 ``["text"]``，实测能识图
+  （2026-12-30 直发图 → 200 且答对颜色），由 ``VISION_TRUE_PREFIXES`` 强制 ``supports_vision=True``
+  （静态表同样标 True）。
 
 预算规则：网关按 ``输入 + max_tokens ≤ context_limit`` 判超长。Hermes 压缩器已按
 ``context_length − agent.max_tokens`` 扣预留，所以 ``context_window`` **报目录里的窗口**
@@ -92,7 +95,9 @@ _CANONICAL_ORDER: Tuple[str, ...] = ("none", "minimal", "low", "medium", "high",
 # 值 = 2026-11-15 真 key 抓到的 /v1/models 快照（tests/fixtures/models.json）。
 MODELS: Dict[str, Tuple[int, Optional[int], bool, str, str]] = {
     "deepseek-v4.1-flash": (1_048_000, 128_000, True, FAMILY_FULL8, "deepseek-flash"),
-    "deepseek-v4.1-flash-eco": (1_048_000, 128_000, False, FAMILY_NO_ULTRA, "deepseek-flash"),
+    "deepseek-v4.1-flash-1214": (1_048_000, 32_000, True, FAMILY_FULL8, "deepseek-flash"),
+    "deepseek-v4.1-flash-eco": (1_048_000, 128_000, True, FAMILY_NO_ULTRA, "deepseek-flash"),
+    "deepseek-v4.1-flash-eco-1214": (1_048_000, 128_000, True, FAMILY_NO_ULTRA, "deepseek-flash"),
     "deepseek-v4-flash": (1_048_000, 32_000, False, FAMILY_FULL8, "deepseek-flash"),
     "deepseek-v4-flash-vision-exp": (1_048_000, 32_000, True, FAMILY_FULL8, "deepseek-flash"),
     "deepseek-v4-pro": (1_048_000, 128_000, False, FAMILY_FULL8, "deepseek"),
@@ -106,6 +111,11 @@ MODELS: Dict[str, Tuple[int, Optional[int], bool, str, str]] = {
     "minimax-m3.1-flash": (1_000_000, None, True, FAMILY_NO_NONE, "minimax"),
     "hy4-preview": (1_048_000, 32_000, False, FAMILY_NO_ULTRA, "hunyuan"),
 }
+
+# 目录把 eco 族的 input_modalities 标成 ["text"]（网关元数据错）；实测 eco / eco-1214 都能识图
+# （2026-12-30：带 image_url 直发 → 200 且答对颜色）。匹配这些前缀的模型 vision 一律按 True，
+# 不信目录里的 False；目录只用来给未登记模型填缺省。
+VISION_TRUE_PREFIXES: Tuple[str, ...] = ("deepseek-v4.1-flash-eco",)
 
 # 只放全套餐（含免费层）都可用的模型；其余交给实时 /v1/models。
 FALLBACK_MODELS: Tuple[str, ...] = ("deepseek-v4.1-flash",)
@@ -236,6 +246,14 @@ def _reported_context(window: Optional[int]) -> Optional[int]:
     return window
 
 
+def _vision_supported(model_id: str, catalog_vision: Any) -> bool:
+    """模型是否收图：eco 族强制 True（网关目录标错），其余按传入值。"""
+    model = str(model_id or "").strip().lower()
+    if any(model.startswith(prefix) for prefix in VISION_TRUE_PREFIXES):
+        return True
+    return bool(catalog_vision)
+
+
 def _refresh_capabilities(catalog: Dict[str, Dict[str, Any]], *, base_url: str | None = None) -> None:
     """用实时目录给 ``model_capabilities`` 补缺失条目（静态表**只增不改**）。
 
@@ -265,7 +283,7 @@ def _refresh_capabilities(catalog: Dict[str, Dict[str, Any]], *, base_url: str |
         window = _reported_context(entry.get("context"))
         if window:
             patch["context_window"] = window
-        patch["supports_vision"] = bool(entry.get("vision"))
+        patch["supports_vision"] = _vision_supported(model_id, entry.get("vision"))
         caps[model_id] = patch
         _REFRESHED_IDS.add(model_id)
 
