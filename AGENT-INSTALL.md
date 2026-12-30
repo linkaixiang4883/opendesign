@@ -19,8 +19,8 @@
 
 **上下文、输出预算与图片模态取自 `GET /v1/models` 的 metadata**（`metadata.context_limit` /
 `metadata.output_budget` / `architecture.input_modalities`），进程内缓存 10 分钟；离线或目录不可用时
-才用内置快照兜底（`tests/fixtures/models.json`，2026-11-15 真 key 抓取）。模型目录**按账户套餐过滤**
-（Go 拿 14 个，Plus / Pro / Max 更多）。
+才用内置快照兜底（`tests/fixtures/models.json`，2026-11-15 真 key 抓取 + 2026-12-30 增补 `-1214` 两条，共 16 条；`VISION_TRUE_PREFIXES` 对 eco 族视觉按实测校正）。模型目录**按账户套餐过滤**
+（Go 拿 16 个，Plus / Pro / Max 更多）。
 
 **上下文窗口口径**：插件实现 `get_model_context_length()`（Hermes 的 step 0d，在持久缓存 / custom-endpoint 探测 / models.dev 之前），
 值取自 `/v1/models` 的 `metadata.context_limit`（小窗减 65_536）。**这一步不能省**：`hostnames` 已把 amr-link 登记为已知 provider，
@@ -217,7 +217,7 @@ PY
 cd "<插件目录>" && find . -type f -not -name 'AGENT-INSTALL.md' -not -name 'CHANGELOG.md' -not -path '*__pycache__*' -print0 | xargs -0 sha256sum | sort
 ```
 
-> `tests/fixtures/models.json` 是 2026-11-15 真 key 抓取的 14 模型快照，已随插件分发（离线兜底用）。
+> `tests/fixtures/models.json` 是 2026-11-15 真 key 抓取、2026-12-30 增补 `-1214` 两条的 16 模型快照，已随插件分发（离线兜底用）。
 
 ---
 
