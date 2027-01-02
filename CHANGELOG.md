@@ -1,14 +1,20 @@
-## [0.3.6] - 2026-12-30
-
-### Changed
-
-- 代码注释修正：`_REFRESHED_IDS` 的「不含静态 14 条」改为 16（与静态表一致；无行为变化）。
-
 # Changelog — opendesign
 
 本文件记录该插件的所有重要变更。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；**版本真源是 `plugin.yaml` 的 `version`**，本文件与它同步。
 小节标题保持英文（Added / Changed / Fixed / Removed / Security），条目用中文。
+
+## [0.3.7] - 2027-01-02
+
+### Changed
+
+- 文档：README / AGENTS / AGENT-INSTALL 精简为可执行 / 用户视角说明（徽章、脱敏、去重复）。
+
+## [0.3.6] - 2026-12-30
+
+### Changed
+
+- 代码注释修正：`_REFRESHED_IDS` 的「不含静态 14 条」改为 16（与静态表一致；无行为变化）。
 
 ## [0.3.5] - 2026-12-30
 
