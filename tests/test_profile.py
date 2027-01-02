@@ -40,12 +40,10 @@ def load_plugin():
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
-    from providers import get_provider_profile
-
-    # 用本文件定义的实例做行为断言：$HERMES_HOME 里可能还挂着一份旧的安装副本，
-    # last-writer-wins 会让 get_provider_profile() 返回那一个（测试会测到旧代码）。
+    # 用本文件定义的实例做行为断言；SDK 插件从 plugin.model_factories 取注册声明
     profile = getattr(mod, "opendesign", None)
-    if profile is None or get_provider_profile("opendesign") is None:
+    factories = getattr(getattr(mod, "plugin", None), "model_factories", ())
+    if profile is None or len(factories) != 1 or factories[0](None) is not profile:
         raise SystemExit("FAILED: registration")
     return mod, profile
 
@@ -68,11 +66,8 @@ def registration_identity():
     assert PROFILE.auth_type == "api_key"
     assert PROFILE.api_mode == "chat_completions"
     assert PROFILE.display_name == "OpenDesign Cloud"
-    from providers import get_provider_profile
-
-    alias_profile = get_provider_profile("open-design")
-    assert alias_profile is not None and alias_profile.name == "opendesign"
-    assert get_provider_profile("open_design") is not None
+    assert "open-design" in PROFILE.aliases and "open_design" in PROFILE.aliases
+    assert PROFILE.name == "opendesign"
 
 
 @case

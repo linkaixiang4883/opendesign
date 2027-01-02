@@ -39,7 +39,7 @@
 错误分类**故意不覆盖**：429 / 额度等一律交回 Hermes 内置分类器（``rate_limit`` → 先原地重试、
 再轮换凭据、再 fallback）。插件不改上游返回的语义，也没有「按 key 还是按 membership 限流」的实测依据。
 
-零私有导入：只 import ``providers`` / ``providers.base``（官方公开插件 API 白名单内）。
+零私有导入：只 import ``hermes_sdk`` / ``hermes_sdk.providers``（Python 插件 SDK 公开面）。
 """
 
 from __future__ import annotations
@@ -51,13 +51,13 @@ import time
 import urllib.request
 from typing import Any, Dict, Optional, Tuple
 
-from providers import register_provider
-from providers.base import ProviderProfile
+from hermes_sdk import Plugin
+from hermes_sdk.providers import ProviderProfile
 
 logger = logging.getLogger(__name__)
 
 BASE_URL = "https://amr-link.open-design.ai/v1"
-USER_AGENT = "hermes-opendesign-plugin/0.3.2"
+USER_AGENT = "hermes-opendesign-plugin/0.4.0"
 
 # ── reasoning_effort 词表：网关实测分组（不是 Hermes 核内厂商表）─────────────
 EFFORT_FULL8: Tuple[str, ...] = ("none", "minimal", "low", "medium", "high", "xhigh", "ultra", "max")
@@ -436,4 +436,5 @@ opendesign = OpenDesignProfile(
     setup_reasoning_efforts=_setup_efforts,
 )
 
-register_provider(opendesign)
+plugin = Plugin()
+plugin.model_provider(lambda services: opendesign)

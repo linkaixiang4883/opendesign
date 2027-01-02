@@ -5,9 +5,9 @@
 
 | 项 | 值 |
 |---|---|
-| 包版本 | `0.3.7`（sha256 见附录 A） |
+| 包版本 | `0.4.0`（sha256 见附录 A） |
 | 安装目标 | `<HERMES_HOME>/plugins/opendesign/`（旧布局 `plugins/model-providers/opendesign/` 必须清掉，只能留一份） |
-| 插件身份 | `kind: model-provider`，`requires_hermes: ">=0.23.1"`，注册 provider `opendesign` |
+| 插件身份 | `kind: model-provider`，`requires_hermes: ">=1.1.0"`，注册 provider `opendesign` |
 | 需要人做的事 | 把 key 填进 `$HH/.env`（或 `hermes auth add opendesign`）；重启承载进程 |
 | 数据 | 无状态文件、不写插件目录（模型目录只在内存缓存） |
 
@@ -19,7 +19,7 @@ OpenDesign Cloud 的**文本模型 provider**（base `https://amr-link.open-desi
 
 ## 2. 前置条件
 
-- Hermes `>=0.23.1`（`hermes --version`）。
+- Hermes `>=1.1.0`（SDK；`hermes --version`）。
 - `git` 可用（可手工复制）。
 - API key：在 <https://open-design.ai/cloud/api-keys> 申请，以 `sk-amr-` 开头（运行时 key，**不是**控制台 cookie / controlKey）；让用户自己写进 `$HH/.env` 的 `OPENDESIGN_API_KEY`，或自己执行 `hermes auth add opendesign`。
 - 确认没有旧布局重复安装：`ls -d "$HH/plugins/opendesign" "$HH/plugins/model-providers/opendesign" 2>/dev/null` 只应命中 `plugins/opendesign`。
@@ -45,7 +45,7 @@ hermes plugins install linkaixiang4883/opendesign --enable
 ### 5.1 门禁与选择器
 
 ```bash
-hermes plugins validate "$HH/plugins/opendesign"   # 期望 Validation passed.；不应有 private core imports 警告
+hermes plugins validate "$HH/plugins/opendesign" --require-sdk   # 期望 Validation passed.；不应有 private core imports 警告
 hermes plugins doctor opendesign                   # 期望 provider(s): opendesign
 hermes model                                       # 出现 OpenDesign Cloud 这一行
 ```
@@ -103,17 +103,17 @@ hermes plugins update opendesign
 
 | 文件 | 字节 | sha256 |
 |---|---|---|
-| `__init__.py` | 23122 | `f0c64c8091a4e85e443d982dfb4fffd6e007da76981b78cc5f7401bb83fba2af` |
-| `plugin.yaml` | 816 | `6a1677bdd140df1a06411ecd178a1d43c496e5ec0b6711b089c5024baa88bb16` |
-| `tests/test_profile.py` | 18083 | `1667ca8aab3acfee38ff1630969feb8b89dec765aaf40f8ec9ea254328a5c75e` |
+| `__init__.py` | 23156 | `a6c4b09699c26f502da86548dfbf88463e200fa77a07f1975f7e1f9d69aedda5` |
+| `plugin.yaml` | 719 | `57e798c1175807e95178b1fa514661277f89791fae15e9e2773a25b5d70fe317` |
+| `tests/test_profile.py` | 17900 | `f782ce17831042c737e90b2f564551865348b418365178ebe1434b044d79c862` |
 | `tests/test_metadata.py` | 5323 | `4c5f579c47580b66e13a75a52bf8e2aff47e45b9138b16e8a5761cd432fb611e` |
 | `tests/probe_live.py` | 10233 | `56192bc96df757f6c9992c01d2cb82a323902a57da4addf54f171a3cb3c45cd9` |
 | `tests/fixtures/models.json` | 7542 | `8b98d7dea7efc36c02a52f446b9bd6dac2425b6f5e4b942fa9cc795fc962f2de` |
-| `README.md` | 1411 | `0dfc521a910749db46d95222b68452a3a0087be47feec86e0feee9b63600b04e` |
+| `README.md` | 1580 | `81d29d10c7ec3190ffe9b254322e9ea6198ee7f62f94a1b9ce042e0d97fcf832` |
 | `LICENSE` | 1072 | `fabba658a257662ac24e4dcd12ef5aa7fe947b81595098efd6f88242dc730de9` |
 | `.gitignore` | 73 | `e1c067a59d37b185cca7a72105cee017f7c201052f07a0b38737eb3892d8b412` |
 | `.gitattributes` | 125 | `61aad4d332ad86cf49f25e2bcc9b5b9cac06b5e60115b3b15530a672a68248cd` |
-| `AGENTS.md` | 3994 | `632bd72412ff4143098a848c6f479e479cb8745e88b07ba1f22f53df35a4b63b` |
+| `AGENTS.md` | 4032 | `e55c883067aed84ca260089bce4fc4fbc47cdb876147dc20d0af3cf0e662265e` |
 
 自查（LF 口径；Windows 上用 git-bash）：
 

@@ -4,6 +4,16 @@
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)；**版本真源是 `plugin.yaml` 的 `version`**，本文件与它同步。
 小节标题保持英文（Added / Changed / Fixed / Removed / Security），条目用中文。
 
+## [0.4.0] - 2027-01-02
+
+### Fixed
+
+- `USER_AGENT` 版本串从 0.3.2 更新为 0.3.7；文档修正 SDK 导入说明、输出预算措辞并补 `OPENDESIGN_BASE_URL`。
+
+### Changed
+
+- 迁移到 Python 插件 SDK（`hermes_sdk.Plugin()` + `plugin.model_provider()`）；`requires_hermes` 抬到 `>=1.1.0`。
+
 ## [0.3.7] - 2027-01-02
 
 ### Changed
